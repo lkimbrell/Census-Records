@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1797221889073",
+    "numberOfPeople": 4,
+    "address": {
+      "street": "1234",
+      "city": "Spartanburg",
+      "state": "SC",
+      "zipCode": "27854"
+    },
+    "year": "2026",
+    "censusTaker": "Landon Kimbrell"
+  }
+]

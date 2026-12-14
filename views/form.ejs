@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= record ? "Update Census" : "Add New Census" %></title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="container form-container">
+      <h1><%= record ? "Update Census" : "Add New Census" %></h1>
+
+      <% if (errors.length) { %>
+        <div class="errors" role="alert">
+          <% errors.forEach((error) => { %><p><%= error %></p><% }) %>
+        </div>
+      <% } %>
+
+      <form action="<%= action %>" method="post">
+        <% if (method === "PUT") { %><input type="hidden" name="_method" value="PUT"><% } %>
+
+        <label for="street">Address</label>
+        <input id="street" name="street" type="text" value="<%= record ? record.address.street : "" %>" placeholder="3U County Road 10" required>
+
+        <label for="city">City</label>
+        <input id="city" name="city" type="text" value="<%= record ? record.address.city : "" %>" placeholder="Grand Junction" required>
+
+        <label for="state">State</label>
+        <input id="state" name="state" type="text" value="<%= record ? record.address.state : "" %>" placeholder="CO" required>
+
+        <label for="zipCode">Zip</label>
+        <input id="zipCode" name="zipCode" type="text" value="<%= record ? record.address.zipCode : "" %>" placeholder="55111" required>
+
+        <label for="numberOfPeople">Number of People at Address</label>
+        <input id="numberOfPeople" name="numberOfPeople" type="number" min="1" step="1" value="<%= record ? record.numberOfPeople : "" %>" placeholder="3" required>
+
+        <label for="year">Year</label>
+        <input id="year" name="year" type="text" inputmode="numeric" pattern="[0-9]{4}" value="<%= record ? record.year : "" %>" placeholder="2019" required>
+
+        <label for="censusTaker">Census Taker</label>
+        <input id="censusTaker" name="censusTaker" type="text" value="<%= record ? record.censusTaker : "" %>" placeholder="Judy" required>
+
+        <div class="form-actions">
+          <button class="button" type="submit"><%= record ? "Update" : "Save" %></button>
+          <a class="button secondary" href="/census">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

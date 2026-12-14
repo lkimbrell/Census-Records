@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Census Records</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <h1>Census Records</h1>
+        <a class="button" href="/census/create">Add Census</a>
+      </header>
+
+      <% if (records.length === 0) { %>
+        <p>No census records have been added.</p>
+      <% } else { %>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year of the Census</th>
+                <th>Census Taker's Name</th>
+                <th>Number of People in Household</th>
+                <th>Household State</th>
+                <th>Household City</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% records.forEach((record) => { %>
+                <tr>
+                  <td><%= record.year %></td>
+                  <td><%= record.censusTaker %></td>
+                  <td><%= record.numberOfPeople %></td>
+                  <td><%= record.address.state %></td>
+                  <td><%= record.address.city %></td>
+                  <td class="actions">
+                    <a href="/census/<%= record.id %>/edit">Edit</a>
+                    <form action="/census/<%= record.id %>/delete" method="post" onsubmit="return confirm('Delete this census record?')">
+                      <button class="link-button danger" type="submit">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "census-records",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small Census records CRUD application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}
